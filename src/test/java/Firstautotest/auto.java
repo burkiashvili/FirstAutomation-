@@ -1,5 +1,6 @@
 package Firstautotest;
 
+import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.Configuration;
 import org.testng.annotations.Test;
 
@@ -17,11 +18,11 @@ public class auto {
      $("[id='month']").selectOption("May");
      $("[id='day']").selectOption("2");
      $("[id='year']").selectOption("1997");
-     sleep(5000);
+
 
      $("[value='-1']").click();
-     $("[name='preferred_pronoun']").selectOptionContainingText("He: \"Wish him a happy birthday!\"");
-
+     $("#preferred_pronoun").shouldBe(Condition.visible);
+     $("#custom_gender").shouldBe(Condition.visible);
 
 
 
@@ -30,7 +31,7 @@ public class auto {
 
      $("[name='reg_email__']").setValue("burkiashvilidato@gmail.com");
      $("[name='reg_passwd__']").setValue("test12345678");
-     sleep(5000);
+
 
 
 
